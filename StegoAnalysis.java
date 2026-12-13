@@ -4,7 +4,6 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-/** Preliminary visual and statistical analysis of the blue channel. */
 public class StegoAnalysis {
     public static String analyze(BufferedImage image) {
         if (image == null) throw new IllegalArgumentException("Изображение не прочитано");
@@ -22,7 +21,6 @@ public class StegoAnalysis {
         int pairs = 0;
         for (int i = 0; i < 256; i += 2) {
             double sum = (double) histogram[i] + histogram[i + 1];
-            // Expected frequency in each category must be at least five.
             if (sum < 10) continue;
             double diff = (double) histogram[i] - histogram[i + 1];
             chi += diff * diff / sum;
